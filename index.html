@@ -12,49 +12,59 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#10243b 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
 .wrap{max-width:980px;margin:auto;padding:18px 14px 50px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 .brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--blue)}.sub{color:var(--muted);font-size:13px;margin-top:4px}
-.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--blue);font-size:12px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--green);font-size:12px;background:#0d231e}
 .card{background:linear-gradient(150deg,var(--panel),#0d1521);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 8px 30px #0003}
-h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
-.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.day{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 6px;text-align:center;cursor:pointer;font:inherit}
-.day.active{border-color:var(--blue);background:#10304a;box-shadow:inset 0 0 0 1px var(--blue)}
+h2{font-size:17px;margin:0 0 12px}
+.days{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.day{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 6px;text-align:center;cursor:pointer;font:inherit;transition:.15s}
+.day.rest-day{opacity:.82}
+.day.active{border-color:var(--blue);background:#10304a;box-shadow:inset 0 0 0 1px var(--blue);opacity:1}
 .day small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+.day.active small{color:#bfe6ff}
 button{cursor:pointer;font:inherit}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#001321;font-weight:800}
 .btn.secondary{background:#20334b;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a1d2b;color:#ffdce2;border:1px solid #783044}
+.btn.mini{padding:5px 9px;font-size:12px;border-radius:8px}
 .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
 input,select{background:#08111e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;font:inherit}
 input:focus,select:focus{outline:1px solid var(--blue);border-color:var(--blue)}
 .exercise{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:#0c1624}
-.exhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exname{font-weight:800}.target{color:var(--muted);font-size:12px;margin-top:3px}
+.exhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exname{font-weight:800;font-size:15px}.target{color:var(--muted);font-size:12px;margin-top:3px}
+.prev-badge{display:inline-block;margin-top:5px;font-size:11px;color:#8ad4ff;background:#0f273d;border:1px solid #1e466b;padding:3px 8px;border-radius:6px}
 .sets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
-.sets label{font-size:11px;color:var(--muted)}.sets input{width:100%;margin-top:4px}
+.sets label{font-size:11px;color:var(--muted)}.sets input{width:100%;margin-top:4px;text-align:center}
 .setlabel{font-size:12px;color:var(--blue);font-weight:800;margin-top:12px}
 .note{font-size:12px;color:var(--muted);line-height:1.7}.empty{color:var(--muted);padding:18px;text-align:center}
 .modal{display:none;position:fixed;inset:0;background:#000a;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.modalbox input{width:100%;margin:6px 0 12px}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153b32;color:#d9fff1;padding:10px 16px;border-radius:999px;display:none;z-index:8}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153b32;color:#d9fff1;padding:10px 16px;border-radius:999px;display:none;z-index:8;border:1px solid #25c58a55}
 footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
-@media(max-width:560px){.days{grid-template-columns:repeat(2,1fr)}.sets{grid-template-columns:repeat(3,1fr)}.head{align-items:flex-start}}
+@media(max-width:560px){.sets{grid-template-columns:repeat(2,1fr)}.head{align-items:flex-start}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="head">
-  <div><div class="brand">BLACK <span>CAVE</span> / TRAINING LOG</div><div class="sub">سجل تمارينك وأوزانك — تخزين محلي على جهازك</div></div>
-  <div class="pill" id="saveStatus">الحفظ التلقائي مفعّل</div>
+  <div><div class="brand">BLACK <span>CAVE</span> / TRAINING LOG</div><div class="sub">سجل تمارينك وأوزانك — تخزين محلي تلقائي</div></div>
+  <div class="pill" id="saveStatus">محفوظ تلقائياً ✓</div>
  </header>
 
  <section class="card">
-  <div class="row between"><h2>دورة التدريب — 8 أيام</h2><span class="note">اختار يوم التدريب</span></div>
+  <div class="row between"><h2>سايكل التدريب والدوام (9 أيام)</h2><span class="note">يثبت على اختيارك تلقائياً</span></div>
   <div class="days" id="dayTabs"></div>
-  <p class="note" id="dayInfo"></p>
+  <p class="note" id="dayInfo" style="margin-top:10px;margin-bottom:0"></p>
  </section>
 
  <section class="card">
-  <div class="row between"><div><h2 id="workoutTitle">تمارين اليوم</h2><div class="note" id="dateLabel"></div></div><button class="btn secondary" id="todayBtn">تاريخ اليوم</button></div>
+  <div class="row between">
+   <div><h2 id="workoutTitle">تمارين اليوم</h2><div class="note" id="dateLabel"></div></div>
+   <div class="row">
+    <input type="date" id="datePicker" style="padding:7px 9px;font-size:12px">
+    <button class="btn secondary mini" id="todayBtn">اليوم</button>
+   </div>
+  </div>
   <div id="exerciseList"></div>
   <div class="row" style="margin-top:12px">
    <button class="btn" id="addBtn">＋ إضافة تمرين</button>
-   <button class="btn secondary" id="saveBtn">حفظ السجل</button>
+   <button class="btn secondary" id="saveBtn">تأكيد الحفظ</button>
   </div>
  </section>
 
@@ -65,89 +75,342 @@ footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
 
  <section class="card">
   <h2>النسخ الاحتياطي</h2>
-  <p class="note">بياناتك محفوظة داخل المتصفح على نفس الجهاز. نزّل نسخة احتياطية بين فترة وفترة، خصوصاً قبل حذف التطبيق أو مسح بيانات المتصفح.</p>
+  <p class="note">بياناتك محفوظة داخل الجهاز تلقائياً. نزّل نسخة احتياطية بين فترة وفترة للأمان.</p>
   <div class="row">
    <button class="btn secondary" id="exportBtn">تصدير نسخة احتياطية</button>
    <button class="btn secondary" id="importBtn">استيراد نسخة</button>
    <input type="file" id="importFile" accept="application/json" hidden>
   </div>
  </section>
- <footer>BLACK CAVE GYM • لا يحتاج إنترنت بعد فتح الملف • لا تمسح بيانات المتصفح حتى لا تفقد السجل</footer>
+ <footer>BLACK CAVE GYM • يعمل بدون إنترنت • الحفظ التلقائي شغال على كل حركة</footer>
 </div>
 
 <div class="modal" id="modal">
  <div class="modalbox">
   <h2>إضافة تمرين</h2>
   <label class="note">اسم التمرين</label><input id="newName" placeholder="مثلاً: Incline Chest Press">
-  <label class="note">المجموعات × التكرارات المستهدفة</label><input id="newTarget" placeholder="مثلاً: 3 × 8–12">
+  <label class="note">عدد السيتات (الحقول)</label><input id="newSets" type="number" min="1" max="8" value="3">
+  <label class="note">التكرارات المستهدفة</label><input id="newTarget" placeholder="مثلاً: 8–12" value="8–12">
   <div class="row"><button class="btn" id="confirmAdd">إضافة</button><button class="btn secondary" id="cancelAdd">إلغاء</button></div>
  </div>
 </div>
 <div class="toast" id="toast">تم الحفظ</div>
+
 <script>
-const KEY='blackCaveTraining_v1';
-const initial=[
- {id:'d2',cycle:2,title:'صدر وظهر',rest:false,ex:[
- ['Chest Press Machine','3 × 6–10'],['Incline Dumbbell Press','3 × 8–12'],['Cable Fly','2 × 12–15'],['Chest Supported Row','3 × 8–12'],['Lat Pulldown','3 × 8–12'],['Straight Arm Pulldown','2 × 12–15']]},
- {id:'d3',cycle:3,title:'أرجل أمامية وبطن',rest:false,ex:[
- ['Hack Squat','3 × 6–10'],['Leg Press','3 × 10–12'],['Leg Extension','3 × 12–15'],['Seated Leg Curl','3 × 10–15'],['Standing Calf Raise','3 × 10–15'],['Cable Crunch','3 × 12–15']]},
- {id:'d4',cycle:4,title:'أكتاف وذراع',rest:false,ex:[
- ['Cable Lateral Raise','4 × 12–20'],['Machine Lateral Raise','2 × 12–15'],['Reverse Pec Deck','3 × 12–20'],['EZ Bar Curl','3 × 8–12'],['Incline Dumbbell Curl','2 × 10–15'],['Triceps Pushdown','3 × 10–15'],['Cable Triceps Extension','2 × 12–15']]},
- {id:'d6',cycle:6,title:'صدر وظهر',rest:false,ex:[
- ['Incline Chest Press','3 × 8–12'],['Machine Chest Fly','2 × 12–15'],['Neutral Grip Pulldown','3 × 8–12'],['Seated Cable Row','3 × 10–12'],['Cable Lateral Raise','3 × 15–20'],['Reverse Pec Deck','2 × 15–20'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–15']]},
- {id:'d7',cycle:7,title:'أرجل خلفية',rest:false,ex:[
- ['Romanian Deadlift','3 × 8–10'],['Lying Leg Curl','3 × 10–15'],['Leg Press','3 × 10–12'],['Leg Extension','2 × 12–15'],['Hip Thrust','2 × 8–12'],['Seated Calf Raise','3 × 12–15'],['Plank','3 × 30–45 ثانية']]}
+const KEY = 'blackCaveTraining_v2';
+
+const initialDays = [
+ {id:'d1', cycle:1, title:'دوام', rest:true, desc:'يوم دوام واستراحة من التمرين.'},
+ {id:'d2', cycle:2, title:'صدر وظهر', rest:false, ex:[
+  ['Chest Press Machine','3 × 6–10',3],
+  ['Incline Dumbbell Press','3 × 8–12',3],
+  ['Cable Fly','2 × 12–15',2],
+  ['Chest Supported Row','3 × 8–12',3],
+  ['Lat Pulldown','3 × 8–12',3],
+  ['Straight Arm Pulldown','2 × 12–15',2]
+ ]},
+ {id:'d3', cycle:3, title:'أرجل أمامية وبطن', rest:false, ex:[
+  ['Hack Squat','3 × 6–10',3],
+  ['Leg Press','3 × 10–12',3],
+  ['Leg Extension','3 × 12–15',3],
+  ['Seated Leg Curl','3 × 10–15',3],
+  ['Standing Calf Raise','3 × 10–15',3],
+  ['Cable Crunch','3 × 12–15',3]
+ ]},
+ {id:'d4', cycle:4, title:'أكتاف وذراع', rest:false, ex:[
+  ['Cable Lateral Raise','4 × 12–20',4],
+  ['Machine Lateral Raise','2 × 12–15',2],
+  ['Reverse Pec Deck','3 × 12–20',3],
+  ['EZ Bar Curl','3 × 8–12',3],
+  ['Incline Dumbbell Curl','2 × 10–15',2],
+  ['Triceps Pushdown','3 × 10–15',3],
+  ['Cable Triceps Extension','2 × 12–15',2]
+ ]},
+ {id:'d5', cycle:5, title:'دوام', rest:true, desc:'يوم دوام واستراحة من التمرين.'},
+ {id:'d6', cycle:6, title:'صدر وظهر', rest:false, ex:[
+  ['Incline Chest Press','3 × 8–12',3],
+  ['Machine Chest Fly','2 × 12–15',2],
+  ['Neutral Grip Pulldown','3 × 8–12',3],
+  ['Seated Cable Row','3 × 10–12',3],
+  ['Cable Lateral Raise','3 × 15–20',3],
+  ['Reverse Pec Deck','2 × 15–20',2],
+  ['Hammer Curl','2 × 10–12',2],
+  ['Triceps Pushdown','2 × 10–15',2]
+ ]},
+ {id:'d7', cycle:7, title:'أرجل خلفية', rest:false, ex:[
+  ['Romanian Deadlift','3 × 8–10',3],
+  ['Lying Leg Curl','3 × 10–15',3],
+  ['Leg Press','3 × 10–12',3],
+  ['Leg Extension','2 × 12–15',2],
+  ['Hip Thrust','2 × 8–12',2],
+  ['Seated Calf Raise','3 × 12–15',3],
+  ['Plank','3 × 30–45 ثانية',3]
+ ]},
+ {id:'d8', cycle:8, title:'استراحة 1', rest:true, desc:'أول يوم استراحة بالبيت بعد تمرين الأرجل الخلفية.'},
+ {id:'d9', cycle:9, title:'استراحة 2', rest:true, desc:'ثاني يوم استراحة بالبيت، وبعدها ينعاد السايكل من اليوم 1 دوام.'}
 ];
-let data=load(), selected='d2', currentDate=localDate();
-function localDate(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days&&x.logs)return x}catch(e){}return {days:JSON.parse(JSON.stringify(initial)),logs:{}}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saveStatus').textContent='تم الحفظ تلقائياً';}
-function toast(t='تم الحفظ'){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1700)}
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function day(){return data.days.find(d=>d.id===selected)}
-function renderTabs(){
- let tabs=[{cycle:1,title:'دوام / راحة',id:'rest1',rest:true},{...data.days[0]},{...data.days[1]},{...data.days[2]},{cycle:5,title:'دوام / راحة',id:'rest5',rest:true},{...data.days[3]},{...data.days[4]},{cycle:8,title:'راحة',id:'rest8',rest:true}];
- document.getElementById('dayTabs').innerHTML=tabs.map(d=>`<button class="day ${selected===d.id?'active':''}" data-id="${d.id}">اليوم ${d.cycle}<small>${esc(d.title)}</small></button>`).join('');
- document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{selected=b.dataset.id;render()});
+
+function parseSetCount(exItem){
+ if(typeof exItem[2]==='number' && exItem[2]>0) return exItem[2];
+ const m=String(exItem[1]||'').match(/^(\d+)/);
+ return m ? Math.min(8,Math.max(1,parseInt(m[1],10))) : 3;
 }
+
+function localDate(){
+ const d=new Date();
+ return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+}
+
+function load(){
+ try{
+  const x=JSON.parse(localStorage.getItem(KEY));
+  if(x && Array.isArray(x.days) && x.logs) return x;
+ }catch(e){}
+ return {days:JSON.parse(JSON.stringify(initialDays)), logs:{}, selected:'d2', activeDate:localDate()};
+}
+
+let data=load();
+if(!data.selected || !data.days.find(d=>d.id===data.selected)) data.selected='d2';
+if(!data.activeDate) data.activeDate=localDate();
+
+function persist(msg='محفوظ تلقائياً ✓'){
+ data.days.forEach(d=>{
+  if(!d.rest && d.ex){
+   d.ex.forEach(e=>{ e[2]=parseSetCount(e); });
+  }
+ });
+ localStorage.setItem(KEY,JSON.stringify(data));
+ const st=document.getElementById('saveStatus');
+ st.textContent=msg;
+}
+
+function toast(t='تم الحفظ'){
+ const e=document.getElementById('toast');
+ e.textContent=t;
+ e.style.display='block';
+ setTimeout(()=>e.style.display='none',1600);
+}
+
+function esc(s){
+ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function currentDay(){
+ return data.days.find(d=>d.id===data.selected) || data.days[1];
+}
+
+function getLastPerformance(dayId, exIndex, currentDate){
+ const keys=Object.keys(data.logs)
+  .filter(k=>k.endsWith('_'+dayId) && k.split('_')[0] < currentDate)
+  .sort()
+  .reverse();
+ for(const k of keys){
+  const exLog=data.logs[k]?.[exIndex];
+  if(exLog){
+   const filled=Object.keys(exLog).sort((a,b)=>a-b).map(i=>exLog[i]).filter(Boolean);
+   if(filled.length) return {date:k.split('_')[0], summary:filled.join(' | ')};
+  }
+ }
+ return null;
+}
+
+function renderTabs(){
+ document.getElementById('dayTabs').innerHTML=data.days.map(d=>`
+  <button class="day ${d.rest?'rest-day':''} ${data.selected===d.id?'active':''}" data-id="${d.id}">
+   اليوم ${d.cycle}
+   <small>${esc(d.title)}</small>
+  </button>
+ `).join('');
+ document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{
+  data.selected=b.dataset.id;
+  persist('تم حفظ اختيار اليوم ✓');
+  render();
+ });
+}
+
 function render(){
- renderTabs();let d=day(),rest=selected.startsWith('rest');
- document.getElementById('workoutTitle').textContent=rest?'يوم راحة':d.title;
- document.getElementById('dayInfo').textContent='اليوم 1 دوام وراحة، 2 صدر وظهر، 3 أرجل أمامية، 4 أكتاف وذراع، 5 دوام وراحة، 6 صدر وظهر، 7 أرجل خلفية، 8 راحة. ثم تتكرر الدورة.';
- document.getElementById('dateLabel').textContent='تاريخ التسجيل: '+currentDate;
- document.getElementById('addBtn').style.display=rest?'none':'inline-block';
- document.getElementById('saveBtn').style.display=rest?'none':'inline-block';
- if(rest){document.getElementById('exerciseList').innerHTML='<div class="empty">هذا يوم استشفاء. خذ راحتك.</div>'}
- else renderExercises();
+ renderTabs();
+ const d=currentDay();
+ document.getElementById('workoutTitle').textContent=`اليوم ${d.cycle}: ${d.title}`;
+ document.getElementById('dayInfo').textContent='الترتيب: 1 دوام ← 2 صدر وظهر ← 3 أرجل أمامية ← 4 أكتاف وذراع ← 5 دوام ← 6 صدر وظهر ← 7 أرجل خلفية ← 8 استراحة ← 9 استراحة، ثم ينعاد.';
+ document.getElementById('dateLabel').textContent='تاريخ السجل المفتوح: '+data.activeDate;
+ document.getElementById('datePicker').value=data.activeDate;
+ document.getElementById('addBtn').style.display=d.rest?'none':'inline-block';
+ document.getElementById('saveBtn').style.display=d.rest?'none':'inline-block';
+
+ if(d.rest){
+  document.getElementById('exerciseList').innerHTML=`<div class="empty">${esc(d.desc||'يوم استشفاء وراحة.')}</div>`;
+ } else {
+  renderExercises();
+ }
  renderHistory();
 }
+
 function renderExercises(){
- let d=day(), log=data.logs[currentDate+'_'+selected]||{};
+ const d=currentDay();
+ const logKey=data.activeDate+'_'+data.selected;
+ const log=data.logs[logKey]||{};
+
  document.getElementById('exerciseList').innerHTML=d.ex.map((e,i)=>{
- let vals=log[i]||{};
- return `<div class="exercise"><div class="exhead"><div><div class="exname">${esc(e[0])}</div><div class="target">المستهدف: ${esc(e[1])}</div></div><button class="btn danger" data-del="${i}" style="padding:7px 9px;font-size:12px">حذف</button></div>
- <div class="setlabel">تسجيل الأداء — اكتب الوزن والتكرارات لكل مجموعة</div>
- <div class="sets">${[0,1,2,3,4].map(n=>`<label>مجموعة ${n+1}<input type="text" inputmode="decimal" placeholder="كغم × تكرار" data-ex="${i}" data-set="${n}" value="${esc(vals[n]||'')}"></label>`).join('')}</div></div>`
- }).join('')||'<div class="empty">ماكو تمارين. اضغط إضافة تمرين.</div>';
- document.querySelectorAll('[data-ex]').forEach(inp=>inp.addEventListener('input',()=>{let key=currentDate+'_'+selected;data.logs[key]=data.logs[key]||{};data.logs[key][inp.dataset.ex]=data.logs[key][inp.dataset.ex]||{};data.logs[key][inp.dataset.ex][inp.dataset.set]=inp.value;persist()}));
- document.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.del;if(confirm('تحذف تمرين '+d.ex[i][0]+' من الجدول؟')){d.ex.splice(i,1);persist();render()}});
+  const setCount=parseSetCount(e);
+  const vals=log[i]||{};
+  const prev=getLastPerformance(d.id, i, data.activeDate);
+  const fields=Array.from({length:setCount},(_,n)=>`
+   <label>مجموعة ${n+1}
+    <input type="text" inputmode="decimal" placeholder="وزن × تكرار" data-ex="${i}" data-set="${n}" value="${esc(vals[n]||'')}">
+   </label>
+  `).join('');
+
+  return `
+   <div class="exercise">
+    <div class="exhead">
+     <div>
+      <div class="exname">${esc(e[0])}</div>
+      <div class="target">المستهدف: ${esc(e[1])} (${setCount} سيت)</div>
+      ${prev ? `<div class="prev-badge">آخر مرة (${esc(prev.date)}): ${esc(prev.summary)}</div>` : ''}
+     </div>
+     <div class="row" style="gap:5px">
+      <button class="btn secondary mini" data-dec="${i}" title="نقص سيت">- سيت</button>
+      <button class="btn secondary mini" data-inc="${i}" title="زيد سيت">+ سيت</button>
+      <button class="btn danger mini" data-del="${i}">حذف</button>
+     </div>
+    </div>
+    <div class="setlabel">تسجيل الأداء (${setCount} مجموعات)</div>
+    <div class="sets">${fields}</div>
+   </div>
+  `;
+ }).join('') || '<div class="empty">ماكو تمارين بهذا اليوم. اضغط إضافة تمرين.</div>';
+
+ document.querySelectorAll('[data-ex]').forEach(inp=>{
+  inp.addEventListener('input',()=>{
+   const k=data.activeDate+'_'+data.selected;
+   data.logs[k]=data.logs[k]||{};
+   data.logs[k][inp.dataset.ex]=data.logs[k][inp.dataset.ex]||{};
+   data.logs[k][inp.dataset.ex][inp.dataset.set]=inp.value;
+   persist('جاري الحفظ... ✓');
+  });
+ });
+
+ document.querySelectorAll('[data-inc]').forEach(btn=>btn.onclick=()=>{
+  const i=+btn.dataset.inc;
+  const cur=parseSetCount(d.ex[i]);
+  if(cur<8){
+   d.ex[i][2]=cur+1;
+   d.ex[i][1]=String(d.ex[i][1]).replace(/^\d+/, cur+1);
+   persist(); render();
+  }
+ });
+
+ document.querySelectorAll('[data-dec]').forEach(btn=>btn.onclick=()=>{
+  const i=+btn.dataset.dec;
+  const cur=parseSetCount(d.ex[i]);
+  if(cur>1){
+   d.ex[i][2]=cur-1;
+   d.ex[i][1]=String(d.ex[i][1]).replace(/^\d+/, cur-1);
+   persist(); render();
+  }
+ });
+
+ document.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{
+  const i=+btn.dataset.del;
+  if(confirm('تحذف تمرين '+d.ex[i][0]+' من الجدول؟')){
+   d.ex.splice(i,1);
+   persist(); render();
+  }
+ });
 }
+
 function renderHistory(){
- let entries=Object.keys(data.logs).sort().reverse().slice(0,12);
- document.getElementById('history').innerHTML=entries.length?entries.map(k=>{
- let [date,id]=k.split('_'),d=data.days.find(x=>x.id===id),vals=data.logs[k]||{},count=Object.values(vals).reduce((a,v)=>a+Object.values(v).filter(Boolean).length,0);
- return `<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(d?d.title:id)}</b><div class="note">${esc(date)} • ${count} تسجيل</div></div><button class="btn secondary" data-open="${esc(k)}">فتح</button></div>`
- }).join(''):'<div class="empty">بعد ما عندك سجلات. ابدأ بأول تمرين.</div>';
- document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let [date,id]=b.dataset.open.split('_');currentDate=date;selected=id;render();window.scrollTo({top:0,behavior:'smooth'})});
+ const entries=Object.keys(data.logs)
+  .filter(k=>{
+   const vals=data.logs[k]||{};
+   return Object.values(vals).some(v=>Object.values(v).some(Boolean));
+  })
+  .sort().reverse().slice(0,15);
+
+ document.getElementById('history').innerHTML=entries.length ? entries.map(k=>{
+  const [date,id]=k.split('_');
+  const d=data.days.find(x=>x.id===id);
+  const vals=data.logs[k]||{};
+  const count=Object.values(vals).reduce((a,v)=>a+Object.values(v).filter(Boolean).length,0);
+  return `
+   <div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)">
+    <div><b>${esc(d?`اليوم ${d.cycle} — ${d.title}`:id)}</b><div class="note">${esc(date)} • ${count} سيت مسجل</div></div>
+    <button class="btn secondary mini" data-open="${esc(k)}">فتح</button>
+   </div>
+  `;
+ }).join('') : '<div class="empty">بعد ما عندك سجلات محفوظة. ابدأ سجل أول تمرين.</div>';
+
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{
+  const [date,id]=b.dataset.open.split('_');
+  data.activeDate=date;
+  data.selected=id;
+  persist(); render();
+  window.scrollTo({top:0,behavior:'smooth'});
+ });
 }
-document.getElementById('todayBtn').onclick=()=>{currentDate=localDate();render()};
-document.getElementById('saveBtn').onclick=()=>{persist();toast('تم حفظ سجل التمرين')};
-document.getElementById('addBtn').onclick=()=>{document.getElementById('modal').classList.add('show');document.getElementById('newName').focus()};
+
+document.getElementById('datePicker').onchange=(e)=>{
+ if(e.target.value){
+  data.activeDate=e.target.value;
+  persist(); render();
+ }
+};
+
+document.getElementById('todayBtn').onclick=()=>{
+ data.activeDate=localDate();
+ persist(); render();
+ toast('تم التحويل لتاريخ اليوم');
+};
+
+document.getElementById('saveBtn').onclick=()=>{
+ persist('محفوظ تلقائياً ✓');
+ toast('تم حفظ السجل بنجاح');
+};
+
+document.getElementById('addBtn').onclick=()=>{
+ document.getElementById('modal').classList.add('show');
+ document.getElementById('newName').focus();
+};
+
 document.getElementById('cancelAdd').onclick=()=>document.getElementById('modal').classList.remove('show');
-document.getElementById('confirmAdd').onclick=()=>{let n=document.getElementById('newName').value.trim(),t=document.getElementById('newTarget').value.trim()||'3 × 8–12';if(!n){alert('اكتب اسم التمرين');return}day().ex.push([n,t]);persist();document.getElementById('newName').value='';document.getElementById('newTarget').value='';document.getElementById('modal').classList.remove('show');render();toast('تمت إضافة التمرين')};
-document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='black-cave-training-backup.json';a.click();URL.revokeObjectURL(a.href)};
+
+document.getElementById('confirmAdd').onclick=()=>{
+ const n=document.getElementById('newName').value.trim();
+ const sets=Math.min(8,Math.max(1,parseInt(document.getElementById('newSets').value,10)||3));
+ const reps=document.getElementById('newTarget').value.trim()||'8–12';
+ if(!n){alert('اكتب اسم التمرين');return;}
+ currentDay().ex.push([n, `${sets} × ${reps}`, sets]);
+ persist();
+ document.getElementById('newName').value='';
+ document.getElementById('modal').classList.remove('show');
+ render();
+ toast('تمت إضافة التمرين');
+};
+
+document.getElementById('exportBtn').onclick=()=>{
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);
+ a.download='black-cave-backup-'+localDate()+'.json';
+ a.click();
+ URL.revokeObjectURL(a.href);
+};
+
 document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
-document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!x.logs)throw Error();data=x;persist();render();toast('تم استيراد النسخة')}catch(err){alert('الملف غير صالح')}e.target.value=''};
+document.getElementById('importFile').onchange=async e=>{
+ const f=e.target.files[0];
+ if(!f)return;
+ try{
+  const x=JSON.parse(await f.text());
+  if(!x.days||!x.logs)throw Error();
+  data=x;
+  persist(); render();
+  toast('تم استيراد النسخة بنجاح');
+ }catch(err){alert('الملف غير صالح');}
+ e.target.value='';
+};
+
 render();
 </script>
 <script>
