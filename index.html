@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d16">
+<title>BLACK CAVE — سجل التمارين</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon.png">
+<style>
+:root{--bg:#080d16;--panel:#111b2a;--panel2:#172438;--line:#263a55;--blue:#16a8ff;--blue2:#087bc2;--text:#eef5ff;--muted:#9aadc4;--green:#25c58a;--red:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#10243b 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:18px 14px 50px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.brand{font-weight:900;letter-spacing:1px;font-size:20px}.brand span{color:var(--blue)}.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 11px;color:var(--blue);font-size:12px}
+.card{background:linear-gradient(150deg,var(--panel),#0d1521);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0;box-shadow:0 8px 30px #0003}
+h2{font-size:17px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.day{background:var(--panel2);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:11px 6px;text-align:center;cursor:pointer;font:inherit}
+.day.active{border-color:var(--blue);background:#10304a;box-shadow:inset 0 0 0 1px var(--blue)}
+.day small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+button{cursor:pointer;font:inherit}.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--blue);color:#001321;font-weight:800}
+.btn.secondary{background:#20334b;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#4a1d2b;color:#ffdce2;border:1px solid #783044}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}
+input,select{background:#08111e;color:var(--text);border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0;font:inherit}
+input:focus,select:focus{outline:1px solid var(--blue);border-color:var(--blue)}
+.exercise{border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;background:#0c1624}
+.exhead{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}.exname{font-weight:800}.target{color:var(--muted);font-size:12px;margin-top:3px}
+.sets{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:10px}
+.sets label{font-size:11px;color:var(--muted)}.sets input{width:100%;margin-top:4px}
+.setlabel{font-size:12px;color:var(--blue);font-weight:800;margin-top:12px}
+.note{font-size:12px;color:var(--muted);line-height:1.7}.empty{color:var(--muted);padding:18px;text-align:center}
+.modal{display:none;position:fixed;inset:0;background:#000a;z-index:5;align-items:center;justify-content:center;padding:15px}.modal.show{display:flex}.modalbox{width:min(460px,100%);background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.modalbox input{width:100%;margin:6px 0 12px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#153b32;color:#d9fff1;padding:10px 16px;border-radius:999px;display:none;z-index:8}
+footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:560px){.days{grid-template-columns:repeat(2,1fr)}.sets{grid-template-columns:repeat(3,1fr)}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header class="head">
+  <div><div class="brand">BLACK <span>CAVE</span> / TRAINING LOG</div><div class="sub">سجل تمارينك وأوزانك — تخزين محلي على جهازك</div></div>
+  <div class="pill" id="saveStatus">الحفظ التلقائي مفعّل</div>
+ </header>
+
+ <section class="card">
+  <div class="row between"><h2>دورة التدريب — 8 أيام</h2><span class="note">اختار يوم التدريب</span></div>
+  <div class="days" id="dayTabs"></div>
+  <p class="note" id="dayInfo"></p>
+ </section>
+
+ <section class="card">
+  <div class="row between"><div><h2 id="workoutTitle">تمارين اليوم</h2><div class="note" id="dateLabel"></div></div><button class="btn secondary" id="todayBtn">تاريخ اليوم</button></div>
+  <div id="exerciseList"></div>
+  <div class="row" style="margin-top:12px">
+   <button class="btn" id="addBtn">＋ إضافة تمرين</button>
+   <button class="btn secondary" id="saveBtn">حفظ السجل</button>
+  </div>
+ </section>
+
+ <section class="card">
+  <h2>سجل الأيام السابقة</h2>
+  <div id="history"></div>
+ </section>
+
+ <section class="card">
+  <h2>النسخ الاحتياطي</h2>
+  <p class="note">بياناتك محفوظة داخل المتصفح على نفس الجهاز. نزّل نسخة احتياطية بين فترة وفترة، خصوصاً قبل حذف التطبيق أو مسح بيانات المتصفح.</p>
+  <div class="row">
+   <button class="btn secondary" id="exportBtn">تصدير نسخة احتياطية</button>
+   <button class="btn secondary" id="importBtn">استيراد نسخة</button>
+   <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+ </section>
+ <footer>BLACK CAVE GYM • لا يحتاج إنترنت بعد فتح الملف • لا تمسح بيانات المتصفح حتى لا تفقد السجل</footer>
+</div>
+
+<div class="modal" id="modal">
+ <div class="modalbox">
+  <h2>إضافة تمرين</h2>
+  <label class="note">اسم التمرين</label><input id="newName" placeholder="مثلاً: Incline Chest Press">
+  <label class="note">المجموعات × التكرارات المستهدفة</label><input id="newTarget" placeholder="مثلاً: 3 × 8–12">
+  <div class="row"><button class="btn" id="confirmAdd">إضافة</button><button class="btn secondary" id="cancelAdd">إلغاء</button></div>
+ </div>
+</div>
+<div class="toast" id="toast">تم الحفظ</div>
+<script>
+const KEY='blackCaveTraining_v1';
+const initial=[
+ {id:'d2',cycle:2,title:'صدر وظهر',rest:false,ex:[
+ ['Chest Press Machine','3 × 6–10'],['Incline Dumbbell Press','3 × 8–12'],['Cable Fly','2 × 12–15'],['Chest Supported Row','3 × 8–12'],['Lat Pulldown','3 × 8–12'],['Straight Arm Pulldown','2 × 12–15']]},
+ {id:'d3',cycle:3,title:'أرجل أمامية وبطن',rest:false,ex:[
+ ['Hack Squat','3 × 6–10'],['Leg Press','3 × 10–12'],['Leg Extension','3 × 12–15'],['Seated Leg Curl','3 × 10–15'],['Standing Calf Raise','3 × 10–15'],['Cable Crunch','3 × 12–15']]},
+ {id:'d4',cycle:4,title:'أكتاف وذراع',rest:false,ex:[
+ ['Cable Lateral Raise','4 × 12–20'],['Machine Lateral Raise','2 × 12–15'],['Reverse Pec Deck','3 × 12–20'],['EZ Bar Curl','3 × 8–12'],['Incline Dumbbell Curl','2 × 10–15'],['Triceps Pushdown','3 × 10–15'],['Cable Triceps Extension','2 × 12–15']]},
+ {id:'d6',cycle:6,title:'صدر وظهر',rest:false,ex:[
+ ['Incline Chest Press','3 × 8–12'],['Machine Chest Fly','2 × 12–15'],['Neutral Grip Pulldown','3 × 8–12'],['Seated Cable Row','3 × 10–12'],['Cable Lateral Raise','3 × 15–20'],['Reverse Pec Deck','2 × 15–20'],['Hammer Curl','2 × 10–12'],['Triceps Pushdown','2 × 10–15']]},
+ {id:'d7',cycle:7,title:'أرجل خلفية',rest:false,ex:[
+ ['Romanian Deadlift','3 × 8–10'],['Lying Leg Curl','3 × 10–15'],['Leg Press','3 × 10–12'],['Leg Extension','2 × 12–15'],['Hip Thrust','2 × 8–12'],['Seated Calf Raise','3 × 12–15'],['Plank','3 × 30–45 ثانية']]}
+];
+let data=load(), selected='d2', currentDate=localDate();
+function localDate(){let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function load(){try{let x=JSON.parse(localStorage.getItem(KEY));if(x&&x.days&&x.logs)return x}catch(e){}return {days:JSON.parse(JSON.stringify(initial)),logs:{}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data));document.getElementById('saveStatus').textContent='تم الحفظ تلقائياً';}
+function toast(t='تم الحفظ'){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',1700)}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function day(){return data.days.find(d=>d.id===selected)}
+function renderTabs(){
+ let tabs=[{cycle:1,title:'دوام / راحة',id:'rest1',rest:true},{...data.days[0]},{...data.days[1]},{...data.days[2]},{cycle:5,title:'دوام / راحة',id:'rest5',rest:true},{...data.days[3]},{...data.days[4]},{cycle:8,title:'راحة',id:'rest8',rest:true}];
+ document.getElementById('dayTabs').innerHTML=tabs.map(d=>`<button class="day ${selected===d.id?'active':''}" data-id="${d.id}">اليوم ${d.cycle}<small>${esc(d.title)}</small></button>`).join('');
+ document.querySelectorAll('.day').forEach(b=>b.onclick=()=>{selected=b.dataset.id;render()});
+}
+function render(){
+ renderTabs();let d=day(),rest=selected.startsWith('rest');
+ document.getElementById('workoutTitle').textContent=rest?'يوم راحة':d.title;
+ document.getElementById('dayInfo').textContent='اليوم 1 دوام وراحة، 2 صدر وظهر، 3 أرجل أمامية، 4 أكتاف وذراع، 5 دوام وراحة، 6 صدر وظهر، 7 أرجل خلفية، 8 راحة. ثم تتكرر الدورة.';
+ document.getElementById('dateLabel').textContent='تاريخ التسجيل: '+currentDate;
+ document.getElementById('addBtn').style.display=rest?'none':'inline-block';
+ document.getElementById('saveBtn').style.display=rest?'none':'inline-block';
+ if(rest){document.getElementById('exerciseList').innerHTML='<div class="empty">هذا يوم استشفاء. خذ راحتك.</div>'}
+ else renderExercises();
+ renderHistory();
+}
+function renderExercises(){
+ let d=day(), log=data.logs[currentDate+'_'+selected]||{};
+ document.getElementById('exerciseList').innerHTML=d.ex.map((e,i)=>{
+ let vals=log[i]||{};
+ return `<div class="exercise"><div class="exhead"><div><div class="exname">${esc(e[0])}</div><div class="target">المستهدف: ${esc(e[1])}</div></div><button class="btn danger" data-del="${i}" style="padding:7px 9px;font-size:12px">حذف</button></div>
+ <div class="setlabel">تسجيل الأداء — اكتب الوزن والتكرارات لكل مجموعة</div>
+ <div class="sets">${[0,1,2,3,4].map(n=>`<label>مجموعة ${n+1}<input type="text" inputmode="decimal" placeholder="كغم × تكرار" data-ex="${i}" data-set="${n}" value="${esc(vals[n]||'')}"></label>`).join('')}</div></div>`
+ }).join('')||'<div class="empty">ماكو تمارين. اضغط إضافة تمرين.</div>';
+ document.querySelectorAll('[data-ex]').forEach(inp=>inp.addEventListener('input',()=>{let key=currentDate+'_'+selected;data.logs[key]=data.logs[key]||{};data.logs[key][inp.dataset.ex]=data.logs[key][inp.dataset.ex]||{};data.logs[key][inp.dataset.ex][inp.dataset.set]=inp.value;persist()}));
+ document.querySelectorAll('[data-del]').forEach(btn=>btn.onclick=()=>{let i=+btn.dataset.del;if(confirm('تحذف تمرين '+d.ex[i][0]+' من الجدول؟')){d.ex.splice(i,1);persist();render()}});
+}
+function renderHistory(){
+ let entries=Object.keys(data.logs).sort().reverse().slice(0,12);
+ document.getElementById('history').innerHTML=entries.length?entries.map(k=>{
+ let [date,id]=k.split('_'),d=data.days.find(x=>x.id===id),vals=data.logs[k]||{},count=Object.values(vals).reduce((a,v)=>a+Object.values(v).filter(Boolean).length,0);
+ return `<div class="row between" style="padding:9px 0;border-bottom:1px solid var(--line)"><div><b>${esc(d?d.title:id)}</b><div class="note">${esc(date)} • ${count} تسجيل</div></div><button class="btn secondary" data-open="${esc(k)}">فتح</button></div>`
+ }).join(''):'<div class="empty">بعد ما عندك سجلات. ابدأ بأول تمرين.</div>';
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{let [date,id]=b.dataset.open.split('_');currentDate=date;selected=id;render();window.scrollTo({top:0,behavior:'smooth'})});
+}
+document.getElementById('todayBtn').onclick=()=>{currentDate=localDate();render()};
+document.getElementById('saveBtn').onclick=()=>{persist();toast('تم حفظ سجل التمرين')};
+document.getElementById('addBtn').onclick=()=>{document.getElementById('modal').classList.add('show');document.getElementById('newName').focus()};
+document.getElementById('cancelAdd').onclick=()=>document.getElementById('modal').classList.remove('show');
+document.getElementById('confirmAdd').onclick=()=>{let n=document.getElementById('newName').value.trim(),t=document.getElementById('newTarget').value.trim()||'3 × 8–12';if(!n){alert('اكتب اسم التمرين');return}day().ex.push([n,t]);persist();document.getElementById('newName').value='';document.getElementById('newTarget').value='';document.getElementById('modal').classList.remove('show');render();toast('تمت إضافة التمرين')};
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='black-cave-training-backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.days||!x.logs)throw Error();data=x;persist();render();toast('تم استيراد النسخة')}catch(err){alert('الملف غير صالح')}e.target.value=''};
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js');
+}
+</script>
+</body></html>
